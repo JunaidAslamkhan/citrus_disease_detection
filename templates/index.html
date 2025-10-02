@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orange Leaf Disease Detection</title>
+  <style>
+      <title>Citrus Leaf Disease Detection FAQs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f6f6f6;
+    }
+    .faq-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 40px;
+      gap: 50px;
+    }
+
+
+
+    .faq-image {
+      flex: 1;
+    }
+    .faq-image img {
+      width: 70%;
+      border-radius: 12px;
+       mix-blend-mode: multiply;
+}
+
+    }
+    .faq-content {
+      flex: 1;
+      max-width: 700px;
+
+    }
+    .faq-content h5 {
+      color: #7BAE45;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .faq-content h2 {
+      font-size: 32px;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+    .accordion-item {
+      background: #fff;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      overflow: hidden;
+    }
+    .accordion-header {
+      padding: 15px 20px;
+      cursor: pointer;
+      font-weight: 600;
+      background: #f9f9f9;
+      transition: background 0.3s;
+    }
+    .accordion-header:hover {
+      background: #e7f4d4;
+    }
+    .accordion-body {
+      padding: 15px 20px;
+      display: none;
+      background: #fff;
+      color: #444;
+    }
+    .accordion-item.active .accordion-body {
+      display: block;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /* BASE & VARIABLES */
+    :root {
+      --green: #5db75d;
+      --green-dark: #4cae4c;
+      --white: #fff;
+      --gray-light: #f7f7f7;
+      --gray-dark: #444;
+      --text-color: #2c3e50;
+      --shadow-light: rgba(0,0,0,0.1);
+      --shadow-dark: rgba(0,0,0,0.15);
+      --font-sans: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', serif;
+    }
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--gray-light);
+      color: var(--text-color);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      transition: direction 0.3s ease;
+    }
+    body.urdu {
+      font-family: var(--font-urdu);
+      direction: rtl;
+      text-align: right;
+    }
+    a {
+      color: var(--green);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: var(--white-dark);
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      background-color: var(--green);
+      color: var(--white);
+      padding: 12px 28px;
+      font-weight: 600;
+      border-radius: 25px;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: var(--green-dark);
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      padding: 1rem 4rem;
+      box-shadow: 0 2px 10px var(--shadow-light);
+      z-index: 1000;
+    }
+    .navbar img {
+      height: 48px;
+      margin-right: 2rem;
+    }
+    .navbar nav {
+      margin-left: auto;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .navbar nav a {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--text-color);
+      padding-bottom: 3px;
+      border-bottom: 3px solid transparent;
+    }
+    .navbar nav a:hover,
+    .navbar nav a:focus {
+      border-color: var(--green);
+      color: var(--green-dark);
+    }
+
+    /* Language toggle */
+    #langToggle {
+      background: transparent;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 30px;
+      padding: 8px 20px;
+      border: 2px solid var(--green);
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+    #langToggle:hover {
+      background: var(--green);
+      color: var(--white);
+      border-color: var(--green-dark);
+    }
+
+    /* HERO SECTION */
+    #home {
+      background: url('https://plantix.net/en/assets/images/hero-farmer-cut-international.png') center/cover no-repeat;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      color: var(--white);
+      padding: 0 2rem;
+    }
+    #home::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+
+
+      z-index: 0;
+      transition: background-color 0.3s ease;
+    }
+    #home .content {
+      position: relative;
+      max-width: 700px;
+      z-index: 1;
+    }
+    #home h1 {
+      font-size: 3.4rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      transition: font-size 0.3s ease;
+    }
+    #home p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+      transition: font-size 0.3s ease;
+    }
+    #home a.btn-primary {
+      font-size: 1.1rem;
+      padding: 14px 36px;
+      border-radius: 30px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+    #home a.btn-primary:hover {
+      background-color: #3e8e3e;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    /* UPLOAD SECTION */
+    #upload {
+      background: var(--white);
+      max-width: 520px;
+      margin: 4rem auto;
+      padding: 3rem 2.5rem;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px var(--shadow-light);
+      text-align: center;
+      transition: max-width 0.3s ease;
+    }
+    #upload h2 {
+      margin-bottom: 2rem;
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 2rem;
+      transition: font-size 0.3s ease;
+    }
+    #uploadForm input[type="file"] {
+      width: 100%;
+      padding: 12px 10px;
+      border: 2px dashed var(--green);
+      border-radius: 12px;
+      margin-bottom: 1.6rem;
+      cursor: pointer;
+      transition: border-color 0.3s ease;
+    }
+    #uploadForm input[type="file"]:hover,
+    #uploadForm input[type="file"]:focus {
+      border-color: var(--green-dark);
+      outline: none;
+    }
+    #uploadForm button {
+      width: 100%;
+      font-weight: 700;
+    }
+    .result {
+      margin-top: 2rem;
+      background: #f9fef9;
+      border-radius: 12px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 2px 10px var(--shadow-light);
+      text-align: left;
+      display: none;
+      color: var(--green-dark);
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .result p {
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+    }
+    .result .label {
+      font-weight: 700;
+    }
+
+    /* DISEASE CLASSES SECTION */
+   /* Classes Section Styling */
+.section-heading {
+  text-align: center;
+  font-size: 2em;
+  margin-bottom: 30px;
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  padding: 0 20px 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.class-card {
+  background: #ffffff;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.05em;
+  color: #2c3e50;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.class-card:hover,
+.class-card:focus {
+  background: #e8f5e9;
+  border-color: #66bb6a;
+  box-shadow: 0 6px 18px rgba(102, 187, 106, 0.3);
+  transform: translateY(-2px);
+}
+
+.class-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 8px rgba(102, 187, 106, 0.4);
+}
+
+    /* OVERLAY MODAL */
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 1.5rem;
+    }
+    .overlay-content {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 650px;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 2.5rem 3rem;
+      position: relative;
+      box-shadow: 0 12px 30px var(--shadow-dark);
+      color: var(--green-dark);
+      font-weight: 600;
+      text-align: left;
+      transition: font-size 0.3s ease;
+    }
+    body.urdu .overlay-content {
+      text-align: right;
+    }
+    .overlay-content h3 {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+    .overlay-content ul {
+      margin-left: 1.3rem;
+      margin-bottom: 0;
+    }
+    body.urdu .overlay-content ul {
+      margin-right: 1.3rem;
+      margin-left: 0;
+      list-style-position: inside;
+    }
+    .overlay-content li {
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+    .overlay-content .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: transparent;
+      border: none;
+      font-size: 2.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      color: var(--green-dark);
+      transition: color 0.2s ease;
+    }
+    body.urdu .overlay-content .close-btn {
+      right: auto;
+      left: 20px;
+    }
+    .overlay-content .close-btn:hover {
+      color: var(--green);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--white);
+      font-weight: 600;
+      color: var(--gray-dark);
+      letter-spacing: 0.02em;
+      box-shadow: inset 0 1px 0 rgba(0,0,0,0.05);
+      user-select: none;
+      transition: font-size 0.3s ease;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 1rem 2rem;
+      }
+      #home h1 {
+        font-size: 2.4rem;
+      }
+      #home p {
+        font-size: 1.1rem;
+      }
+      #upload h2 {
+        font-size: 1.6rem;
+      }
+      #classes {
+        margin: 4rem 1rem 2rem;
+        padding: 0 1rem;
+      }
+      .class-box h4 {
+        min-height: auto;
+      }
+      .overlay-content {
+        max-width: 90vw;
+        padding: 1.5rem 2rem;
+      }
+    }
+
+
+
+
+
+
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+
+
+
+</head>
+
+
+
+   <title>Styled Text</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@700&display=swap');
+
+  .inteliwareTech {
+    color: #00A3E1; /* Light blue */
+    font-weight: 600; /* Bold */
+    font-family: 'Montserrat', 'Roboto', sans-serif;
+    font-size: 30px;
+    letter-spacing: 1.5px;
+  }
+</style>
+</head>
+<body>
+  <div class="inteliwareTech">InteliwareTech</div>
+
+
+
+
+
+
+
+<!-- <header style="display: flex; align-items: center; padding: 10px; background-color: ;">
+   LOGO on the left -->
+
+  <!-- Company name -->
+ <!-- <h1 style="color: blue; font-weight: bold; margin: 0;">InteliWareTech</h1>
+</header>   -->
+
+
+
+    <nav>
+      <a href="#home" data-lang-key="navHome">Home</a>
+      <a href="#upload" data-lang-key="navUpload">Upload</a>
+      <a href="#classes" data-lang-key="navClasses">Disease Classes</a>
+      <button id="langToggle" aria-label="Toggle Language">اردو/English</button>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" aria-label="Hero section with welcome message">
+    <div class="content">
+      <h1 data-lang-key="heroTitle">Upload a Leaf Image &amp; Detect Disease</h1>
+      <p data-lang-key="heroSubtitle">Instantly analyze leaf photos to predict disease and receive treatment suggestions.</p>
+      <a href="#upload" class="btn-primary" data-lang-key="heroBtn" aria-label="Go to upload section">Get Started</a>
+    </div>
+  </section>
+
+  <!-- UPLOAD FORM SECTION -->
+  <section id="upload" aria-label="Image upload and prediction form">
+    <h2 data-lang-key="uploadTitle">Upload Leaf &amp; Predict Disease</h2>
+    <form id="uploadForm">
+      <input type="file" id="fileInput" accept="image/*" required aria-required="true" aria-label="Choose leaf image to upload" />
+      <button type="submit" data-lang-key="uploadBtn" aria-label="Submit image for disease prediction">Predict Disease</button>
+    </form>
+    <div class="result" id="predictionResult" aria-live="polite" aria-atomic="true">
+      <p><strong data-lang-key="resultFilenameLabel">Filename:</strong> <span id="filename"></span></p>
+      <p><strong data-lang-key="resultLabelLabel">Predicted Disease:</strong> <span id="label"></span></p>
+      <p><strong data-lang-key="resultConfidenceLabel">Confidence:</strong> <span id="confidence"></span>%</p>
+      <p><strong data-lang-key="resultTreatmentLabel">Treatment Suggestion:</strong> <span id="treatment"></span></p>
+    </div>
+  </section>
+
+  <!-- DISEASE CLASSES SECTION -->
+  <section id="classes" aria-label="List of disease classes">
+    <h2 data-lang-key="classesTitle" class="section-heading">Disease Classes You Can Explore</h2>
+<div id="classesGrid" class="classes-grid"></div>
+
+      <!-- Dynamic classes inserted by JS -->
+
+
+    </div>
+  </section>
+
+
+
+
+
+      <div class="faq-section">
+  <div class="faq-image">
+    <img src="https://cutesolution.com/html/green/assets/img/faq.jpg" alt="Citrus Plant Image">
+  </div>
+  <div class="faq-content">
+    <h5>SHORT FAQS</h5>
+    <h2>Common Questions?</h2>
+
+    <div class="accordion-item">
+      <div class="accordion-header">1. How can I detect if my citrus plant has a disease?</div>
+      <div class="accordion-body">
+        Look for symptoms like yellowing, black spots, or leaf curling. Our tool allows you to upload a leaf photo and get an instant AI-based diagnosis.
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header">2. Can I trust the accuracy of this disease detection tool?</div>
+      <div class="accordion-body">
+        Yes, the tool uses AI trained on thousands of citrus leaf images with over 90% accuracy in identifying common diseases like citrus canker and greening.
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header">3. What should I do if my plant is diagnosed with a disease?</div>
+      <div class="accordion-body">
+        You’ll get tailored solutions—organic treatments, pruning tips, or chemical options—to treat and prevent further infection.
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header">4. Do I need technical skills to use this detection system?</div>
+      <div class="accordion-body">
+        No technical skills needed! Just snap a photo of the leaf and upload it. The system is built for farmers and gardeners of all levels.
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header">5. Is this tool useful for large-scale farms?</div>
+      <div class="accordion-body">
+        Absolutely. The system supports bulk uploads and can be integrated into smart farming workflows to protect large citrus crops efficiently.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+
+
+  <!-- OVERLAY MODAL -->
+  <div id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle" aria-describedby="overlayDescription">
+    <div class="overlay-content">
+      <button class="close-btn" aria-label="Close information overlay" onclick="closeOverlay()">&times;</button>
+      <h3 id="overlayTitle"></h3>
+      <ul id="overlayDescription"></ul>
+    </div>
+  </div>
+
+ <!-- Footer Section -->
+<footer style="background-color: #013b0b; color: #fff; padding: 60px 20px 30px;">
+  <div style="max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between;">
+
+    <!-- Newsletter -->
+    <div style="flex: 1 1 100%; text-align: center; margin-bottom: 40px;">
+      <h3 style="margin-bottom: 10px;">Sign Up for Our Free Newsletter</h3>
+<p>This is a free resource to help farmers, students, and plant lovers stay updated on citrus leaf disease detection and care tips. No spam, ever.</p>
+      <p>We Offer An Informative Monthly Leaf Disease Detection Newsletter – Stay Informed.</p>
+      <form style="margin-top: 20px;">
+        <input type="email" placeholder="Enter Your Email" required
+               style="padding: 12px 20px; border-radius: 5px 0 0 5px; border: none; width: 250px;">
+        <button type="submit"
+                style="padding: 12px 20px; border: none; border-radius: 0 5px 5px 0; background-color: #7cc13a; color: #fff; font-weight: bold; cursor: pointer;">
+          Subscribe Now
+        </button>
+      </form>
+    </div>
+
+    <!-- Branding -->
+    <div style="flex: 1 1 250px;">
+      <h2 style="display: flex; align-items: center;">
+        <img src="D:\citrus_disease\templates\download.png" alt="" style="height: 30px; margin-right: 10px;">
+        <span style="font-size: 1.5rem;">Citrus Leaf</span>
+      </h2>
+      <p style="margin-top: 10px; color: #ccc;">
+        This web application is developed as a beginner-level project for predicting **diseases in citrus leaves only**.
+        Work is ongoing to extend this platform to other fruit plant diseases in a professional and scalable way.
+      </p>
+      <div style="margin-top: 15px;">
+        <a href="#" style="margin-right:10px;"><img src="icons/facebook.png" alt="" height="24"></a>
+        <a href="#" style="margin-right:10px;"><img src="icons/twitter.png" alt="" height="24"></a>
+        <a href="#" style="margin-right:10px;"><img src="icons/youtube.png" alt="" height="24"></a>
+        <a href="#"><img src="icons/linkedin.png" alt="" height=""></a>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <div style="flex: 1 1 150px;">
+      <h4 style="margin-bottom: 10px;">Our Features</h4>
+      <ul style="list-style: none; padding: 0; color: #ccc;">
+        <li>Leaf Upload & Detection</li>
+        <li>Result Confidence & Treatment</li>
+        <li>Multiple Disease Classes</li>
+        <li>Language Toggle (EN/UR)</li>
+        <li>Responsive UI</li>
+      </ul>
+    </div>
+
+
+
+
+
+
+
+    <!-- Useful Links -->
+    <div style="flex: 1 1 150px;">
+      <h4 style="margin-bottom: 10px;">Useful Links</h4>
+      <ul style="list-style: none; padding: 0; color: #ccc;">
+        <li><a href="#home" style="color: #ccc; text-decoration: none;">Home</a></li>
+        <li><a href="#classes" style="color: #ccc; text-decoration: none;">Disease Classes</a></li>
+        <li><a href="#" style="color: #ccc; text-decoration: none;">Contact</a></li>
+        <li><a href="#" style="color: #ccc; text-decoration: none;">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div style="flex: 1 1 250px;">
+      <h4 style="margin-bottom: 10px;">Contact Info</h4>
+      <p><strong>Phone:</strong> 051-5915548</p>
+      <p><strong>Email:</strong> support@inteliwaretech.com</p>
+      <p><strong>Address:</strong> Islamabad-Pakistan</p>
+    </div>
+  </div>
+
+  <!-- Bottom Note -->
+  <div style="text-align: center; padding-top: 40px; border-top: 1px solid #444; color: #ccc; font-size: 0.9rem;">
+    &copy; 2025 Citrus Leaf Disease Detection. All rights reserved.
+  </div>
+</footer>
+
+
+  <script>
+
+
+    // Data for all classes with details (both English and Urdu)
+    const classesData = {
+      "Citrus Die back_Leaf_Disease": {
+        en: {
+          title: "Citrus Die Back Leaf Disease",
+          details: [
+            "Causes gradual death of branches and twigs.",
+            "Usually results from fungal infections or environmental stress.",
+            "Symptoms include leaf yellowing, dieback, and fruit drop.",
+            "Management involves pruning and fungicide applications."
+          ],
+          treatment: "Prune affected branches and apply recommended fungicides."
+        },
+        ur: {
+          title: "سنترے کی مرجھا جانے والی بیماری",
+          details: [
+            "شاخوں اور ٹہنیوں کے آہستہ آہستہ مرنے کی وجہ بنتی ہے۔",
+            "عام طور پر فنگس انفیکشن یا ماحولیاتی دباؤ کی وجہ سے ہوتی ہے۔",
+            "علامات میں پتے پیلے ہونا، مرجھانا، اور پھلوں کا گرنا شامل ہے۔",
+            "انتظام میں متاثرہ شاخوں کی کٹائی اور فنگسائڈ کا استعمال شامل ہے۔"
+          ],
+          treatment: "متاثرہ شاخوں کی کٹائی کریں اور تجویز کردہ فنگسائڈ استعمال کریں۔"
+        }
+      },
+      "Citrus Foliage damaged_Leaf_Disease": {
+        en: {
+          title: "Citrus Foliage Damaged Leaf Disease",
+          details: [
+            "Damage caused by pests or harsh weather.",
+            "Leads to discoloration and deformity of leaves.",
+            "May reduce photosynthesis efficiency.",
+            "Control via pest management and protective measures."
+          ],
+          ur: {
+            title: "سنترے کے پتے کی خراب بیماری",
+            details: [
+              "کیڑوں یا سخت موسم کی وجہ سے نقصان۔",
+              "پتوں کا رنگ خراب ہونا اور شکل بگڑنا۔",
+              "فوٹوسنتھیسس کی کارکردگی کم ہو سکتی ہے۔",
+              "کیڑوں کے کنٹرول اور حفاظتی اقدامات سے بچاؤ ممکن ہے۔"
+            ],
+            treatment: "کیڑوں کا کنٹرول کریں اور حفاظتی اقدامات اپنائیں۔"
+          }
+        }
+      },
+      "Citrus Healthy leaf": {
+        en: {
+          title: "Citrus Healthy Leaf",
+          details: [
+            "Leaves are free from disease symptoms.",
+            "Bright green color and smooth texture.",
+            "Indicates good plant health and environment.",
+            "Continue regular care and monitoring."
+          ],
+          ur: {
+            title: "صحیح صحت مند سنترے کے پتے",
+            details: [
+              "پتے بیماری کی علامات سے پاک ہوتے ہیں۔",
+              "چمکدار سبز رنگ اور ہموار ساخت۔",
+              "پودے کی اچھی صحت اور ماحول کی نشاندہی کرتا ہے۔",
+              "باقاعدہ دیکھ بھال اور نگرانی جاری رکھیں۔"
+            ],
+            treatment: "کوئی علاج ضروری نہیں۔ اچھی دیکھ بھال جاری رکھیں۔"
+          }
+        }
+      },
+      "Citrus Powdery mildew_Leaf_Disease": {
+        en: {
+          title: "Citrus Powdery Mildew Leaf Disease",
+          details: [
+            "White powdery fungal growth on leaf surfaces.",
+            "Causes curling, distortion, and premature leaf drop.",
+            "Thrives in humid and warm conditions.",
+            "Treat with fungicides and improve air circulation."
+          ],
+          ur: {
+            title: "سنترے کے پتے کی سفید پھپھوندی کی بیماری",
+            details: [
+              "پتوں کی سطح پر سفید دھندلی پھپھوندی کی نشوونما۔",
+              "پتوں کا مڑنا، بگڑنا، اور جلد گرنا۔",
+              "نم اور گرم ماحول میں زیادہ بڑھتی ہے۔",
+              "فنگسائڈ کا استعمال کریں اور ہوا کی گردش بہتر بنائیں۔"
+            ],
+            treatment: "فنگسائڈ لگائیں اور ہوا کی گردش بڑھائیں۔"
+          }
+        }
+      },
+      "Citrus Shot hole_Leaf_Disease": {
+        en: {
+          title: "Citrus Shot Hole Leaf Disease",
+          details: [
+            "Small holes appear on leaves due to fungal infection.",
+            "Leaves may yellow and fall prematurely.",
+            "Spread rapidly in wet conditions.",
+            "Apply fungicides and remove infected leaves."
+          ],
+          ur: {
+            title: "سنترے کے پتے کی شگاف والی بیماری",
+            details: [
+              "فنگس انفیکشن کی وجہ سے پتوں پر چھوٹے چھید ظاہر ہوتے ہیں۔",
+              "پتے زرد ہو سکتے ہیں اور جلد گر سکتے ہیں۔",
+              "گیلے موسم میں تیزی سے پھیلتی ہے۔",
+              "فنگسائڈ لگائیں اور متاثرہ پتے ہٹائیں۔"
+            ],
+            treatment: "فنگسائڈ لگائیں اور متاثرہ پتے صاف کریں۔"
+          }
+        }
+      },
+      "Citrus Spiny whitefly_Leaf_Disease": {
+        en: {
+          title: "Citrus Spiny Whitefly Leaf Disease",
+          details: [
+            "Infestation by spiny whitefly insects.",
+            "Leaves get sticky honeydew and black sooty mold.",
+            "Causes leaf yellowing and defoliation.",
+            "Manage with insecticides and natural predators."
+          ],
+          ur: {
+            title: "سنترے پر کانٹے دار سفید مکھی کی بیماری",
+            details: [
+              "کانٹے دار سفید مکھی کے حملے۔",
+              "پتے چپچپے ہو جاتے ہیں اور سیاہ پھپھوندی لگ جاتی ہے۔",
+              "پتوں کا پیلا ہونا اور جھڑنا۔",
+              "انسیکٹیسائڈ اور قدرتی شکاریوں سے کنٹرول کریں۔"
+            ],
+            treatment: "انسیکٹیسائڈ لگائیں اور قدرتی شکاریوں کو فروغ دیں۔"
+          }
+        }
+      },
+      "Citrus Yellow dragon_Leaf_Disease": {
+        en: {
+          title: "Citrus Yellow Dragon Leaf Disease",
+          details: [
+            "Yellowing of leaves starting from veins.",
+            "Caused by nutrient deficiencies or disease.",
+            "Leads to reduced photosynthesis.",
+            "Correct soil nutrients and treat underlying disease."
+          ],
+          ur: {
+            title: "سنترے کے پیلے پتے کی بیماری",
+            details: [
+              "پتوں کے رگوں سے شروع ہونے والا پیلا پن۔",
+              "غذائی قلت یا بیماری کی وجہ سے ہوتا ہے۔",
+              "فوٹوسنتھیسس کم ہو جاتی ہے۔",
+              "مٹی کے غذائی اجزاء درست کریں اور بیماری کا علاج کریں۔"
+            ],
+            treatment: "مٹی کی غذائیت درست کریں اور بیماری کا علاج کریں۔"
+          }
+        }
+      },
+      "Citrus Yellow leaves_Leaf_Disease": {
+        en: {
+          title: "Citrus Yellow Leaves Leaf Disease",
+          details: [
+            "Overall yellowing of leaves.",
+            "Could indicate stress, disease, or pest infestation.",
+            "Impairs plant growth and fruit quality.",
+            "Identify cause and apply appropriate treatment."
+          ],
+          ur: {
+            title: "سنترے کے زرد پتوں کی بیماری",
+            details: [
+              "پتوں کا عمومی زرد ہو جانا۔",
+              "دباؤ، بیماری، یا کیڑوں کی وجہ ہو سکتی ہے۔",
+              "پودے کی نشوونما اور پھلوں کے معیار پر اثر پڑتا ہے۔",
+              "وجہ معلوم کریں اور مناسب علاج کریں۔"
+            ],
+            treatment: "وجہ جانیں اور درست علاج کریں۔"
+          }
+        }
+      },
+      "Citrus canker_Leaf_Disease": {
+        en: {
+          title: "Citrus Canker Leaf Disease",
+          details: [
+            "Bacterial disease causing lesions on leaves.",
+            "Lesions are raised, brown, and surrounded by yellow halos.",
+            "Highly contagious and spreads through wind and water.",
+            "Control with copper-based sprays and pruning."
+          ],
+          ur: {
+            title: "سنترے کی کینکر بیماری",
+            details: [
+              "بیٹریل بیماری جو پتوں پر زخم بناتی ہے۔",
+              "زخم اٹھے ہوئے، بھورے رنگ کے اور پیلے حلقے سے گھریں ہوتے ہیں۔",
+              "بہت تیزی سے ہوا اور پانی کے ذریعے پھیلتی ہے۔",
+              "کاپر سپرے اور کٹائی سے کنٹرول کریں۔"
+            ],
+            treatment: "کاپر سپرے لگائیں اور متاثرہ حصے کاٹیں۔"
+          }
+        }
+      },
+      "Citrus greening_Leaf_Disease": {
+        en: {
+          title: "Citrus Greening Leaf Disease",
+          details: [
+            "Also called Huanglongbing (HLB).",
+            "Causes yellow shoots, blotchy leaves, and misshapen fruit.",
+            "Spread by insect vectors like psyllids.",
+            "No cure; management includes removal of infected trees."
+          ],
+          ur: {
+            title: "سنترے کی ہوانگ لونگ بنگ بیماری",
+            details: [
+              "جسے Huanglongbing (HLB) بھی کہتے ہیں۔",
+              "پیلے شاخیں، دھبے دار پتے، اور خراب شکل کے پھل پیدا ہوتے ہیں۔",
+              "کیڑوں جیسے سائلیڈز کے ذریعے پھیلتی ہے۔",
+              "کوئی علاج نہیں؛ متاثرہ درخت ہٹانے کا انتظام کریں۔"
+            ],
+            treatment: "متاثرہ درخت ہٹائیں اور کیڑوں کا کنٹرول کریں۔"
+          }
+        }
+      },
+      "Citrus mealybugs_Leaf_Disease": {
+        en: {
+          title: "Citrus Mealybugs Leaf Disease",
+          details: [
+            "Infestation by soft-bodied mealybugs.",
+            "Causes leaf yellowing, curling and sooty mold growth.",
+            "Weaken plant vigor and yield.",
+            "Control with insecticidal soaps and natural predators."
+          ],
+          ur: {
+            title: "سنترے پر میلی بگز کی بیماری",
+            details: [
+              "نرمی دار میلی بگز کے حملے۔",
+              "پتوں کا زرد ہونا، مڑنا، اور سیاہ پھپھوندی لگنا۔",
+              "پودے کی صحت اور پیداوار کمزور ہوتی ہے۔",
+              "انسیکٹیسائیڈ صابن اور قدرتی شکاریوں سے کنٹرول کریں۔"
+            ],
+            treatment: "انسیکٹیسائیڈ صابن لگائیں اور قدرتی شکاریوں کو فروغ دیں۔"
+          }
+        }
+      }
+    };
+
+    // Language dictionary for UI text keys
+    const langTexts = {
+      en: {
+        navHome: "Home",
+        navUpload: "Upload",
+        navClasses: "Disease Classes",
+        heroTitle: "Upload a Leaf Image & Detect Disease",
+        heroSubtitle: "Instantly analyze leaf photos to predict disease and receive treatment suggestions.",
+        heroBtn: "Get Started",
+        uploadTitle: "Upload Leaf & Predict Disease",
+        uploadBtn: "Predict Disease",
+        resultFilenameLabel: "Filename:",
+        resultLabelLabel: "Predicted Disease:",
+        resultConfidenceLabel: "Confidence:",
+        resultTreatmentLabel: "Treatment Suggestion:",
+        classesTitle: "Disease Classes You Can Explore",
+        footerContact: "Contact us: support@inteliwaretech.com | +92 300 1234567",
+        overlayClose: "Close information overlay",
+        langToggleText: "اردو"
+      },
+      ur: {
+        navHome: "ہوم",
+        navUpload: "اپ لوڈ کریں",
+        navClasses: "بیماری کی اقسام",
+        heroTitle: "پتے کی تصویر اپ لوڈ کریں اور بیماری معلوم کریں",
+        heroSubtitle: "پتے کی تصاویر فوری تجزیہ کریں، بیماری کی پیش گوئی اور علاج کی تجاویز حاصل کریں۔",
+        heroBtn: "شروع کریں",
+        uploadTitle: "پتے اپ لوڈ کریں اور بیماری معلوم کریں",
+        uploadBtn: "بیماری معلوم کریں",
+        resultFilenameLabel: "فائل کا نام:",
+        resultLabelLabel: "متوقع بیماری:",
+        resultConfidenceLabel: "اعتماد کی شرح:",
+        resultTreatmentLabel: "علاج کی تجویز:",
+        classesTitle: "دستیاب بیماری کی اقسام",
+        footerContact: "ہم سے رابطہ کریں: support@inteliwaretech.com | +92 300 1234567",
+        overlayClose: "معلوماتی پینل بند کریں",
+        langToggleText: "English"
+      }
+    };
+
+    // Current language setting (default English)
+    let currentLang = 'en';
+
+    // Utility: Switch UI language texts
+    function setLanguage(lang) {
+      currentLang = lang;
+      // Update static text elements
+      document.querySelectorAll('[data-lang-key]').forEach(el => {
+        const key = el.getAttribute('data-lang-key');
+        if(langTexts[lang] && langTexts[lang][key]) {
+          el.textContent = langTexts[lang][key];
+        }
+      });
+      // Populate classes section with current language
+      populateClasses();
+    }
+
+    // Populate disease classes grid
+    // Populate disease classes grid
+function populateClasses() {
+  const container = document.getElementById('classesGrid');
+  container.innerHTML = ''; // Clear existing content
+
+  Object.keys(classesData).forEach(cls => {
+    // 👇 Only include some in Urdu
+    if (currentLang === 'ur') {
+      // For example, only show 1 class in Urdu
+      if (cls !== "Citrus Die back_Leaf_Disease") return;
+    }
+
+    const title = classesData[cls][currentLang].title;
+    const div = document.createElement('div');
+    div.classList.add('class-card');
+    div.tabIndex = 0;
+    div.setAttribute('role', 'button');
+    div.setAttribute('aria-pressed', 'false');
+    div.setAttribute('aria-label', title);
+    div.textContent = title;
+    div.onclick = () => openOverlay(cls);
+    div.onkeypress = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        openOverlay(cls);
+        e.preventDefault();
+      }
+    };
+    container.appendChild(div);
+  });
+}
+
+ const headers = document.querySelectorAll('.accordion-header');
+  headers.forEach(header => {
+    header.addEventListener('click', () => {
+      const item = header.parentElement;
+      item.classList.toggle('active');
+    });
+  });
+
+
+
+
+
+
+
+
+
+    // Open modal overlay with disease details
+    function openOverlay(classKey) {
+      const overlay = document.getElementById('overlay');
+      const titleEl = document.getElementById('overlayTitle');
+      const descEl = document.getElementById('overlayDescription');
+
+      titleEl.textContent = classesData[classKey][currentLang].title;
+      descEl.innerHTML = '';
+      classesData[classKey][currentLang].details.forEach(point => {
+        const li = document.createElement('li');
+        li.textContent = point;
+        descEl.appendChild(li);
+      });
+
+      overlay.style.display = 'block';
+      overlay.querySelector('.close-btn').focus();
+    }
+
+    // Close modal overlay
+    function closeOverlay() {
+      document.getElementById('overlay').style.display = 'none';
+    }
+
+    // Toggle language button event
+    document.getElementById('langToggle').addEventListener('click', () => {
+      setLanguage(currentLang === 'en' ? 'ur' : 'en');
+    });
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      setLanguage(currentLang);
+    });
+
+    // Example: Simulate setting prediction results (this would normally come from model)
+    // You can hook this with your actual prediction logic.
+    function showPrediction(filename, classKey, confidence) {
+      document.getElementById('filename').textContent = filename;
+      document.getElementById('label').textContent = classesData[classKey][currentLang].title;
+      document.getElementById('confidence').textContent = confidence.toFixed(2);
+      document.getElementById('treatment').textContent = classesData[classKey][currentLang].treatment;
+      // Scroll to results
+      document.getElementById('predictionResult').scrollIntoView({ behavior: 'smooth' });
+    }
+
+      document.getElementById("uploadForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        let fileInput = document.getElementById("fileInput");
+        if (!fileInput.files.length) {
+            alert("Please select an image first!");
+            return;
+        }
+
+        let formData = new FormData();
+        formData.append("file", fileInput.files[0]);
+
+        try {
+            // Step 1: Predict disease
+            let predictResponse = await fetch("/predict", {
+                method: "POST",
+                body: formData
+            });
+
+            if (!predictResponse.ok) {
+                throw new Error("Prediction failed");
+            }
+
+            let predictData = await predictResponse.json();
+            document.getElementById("filename").textContent = predictData.filename;
+            document.getElementById("label").textContent = predictData.label;
+            document.getElementById("confidence").textContent = (predictData.confidence * 100).toFixed(2);
+
+            // Step 2: Fetch treatment
+            let treatmentResponse = await fetch(`/solution?label=${encodeURIComponent(predictData.label)}`);
+            if (!treatmentResponse.ok) {
+                throw new Error("No treatment found");
+            }
+
+            let treatmentData = await treatmentResponse.json();
+            document.getElementById("treatment").textContent = treatmentData.treatment;
+
+            // Show result
+            document.getElementById("predictionResult").style.display = "block";
+
+        } catch (err) {
+            alert("Error: " + err.message);
+        }
+    });
+
+
+
+  </script>
+
+
+</body>
+</html>
